@@ -50,14 +50,15 @@ Scripts-DevOps-Practice/
 
 ## 📦 Shipped Module Inventory
 
-**Four modules are shipped** — committed, CI-covered, tested and documented:
-modules **1**, **2**, **5** and **11**. The remaining seven are seeds on the
+**Six modules are shipped** — committed, CI-covered, tested and documented:
+modules **1**, **2**, **3**, **5**, **8** and **11**. The remaining five are seeds on the
 working disk: a raw script pair each, with no contract yet.
 
 | Folder / Module | Primary Technologies | Purpose & Architecture |
 | :--- | :--- | :--- |
-| `1-Disk-Usage-Monitoring-with-Email-Alert` | Bash / PowerShell | **Disk Monitor:** threshold disk monitoring & a credential-free hand-off to the host's mail agent |
+| `1-Disk-Usage-Monitoring-with-Email-Alert` | Bash / PowerShell | **Disk Monitor:** threshold monitoring, three transports |
 | `2-Log-Cleanup-Script-(Delete-Files-Older-Than-X-Days)` | Bash / PowerShell | Automated log retention & directory purging |
+| `3-Automated-Database-Backup-with-Timestamp` | Bash / PowerShell | Timestamped database dump & rotation |
 | `5-CPU-and-Memory-Usage-Monitor` | Bash / PowerShell / Python / Docker | **CPU Monitor:** resource monitoring & process kill/restart, in three implementations sharing one data contract |
 | `11-Scheduling-And-Automation` | **Python & Go** | **EventOps:** cross-platform event-driven automation daemon (Webhooks + File Watcher) |
 
