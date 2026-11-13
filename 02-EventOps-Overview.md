@@ -39,6 +39,34 @@
 
 ---
 
+## 🔐 Webhook Request Contract
+
+The webhook listener is fail-closed and speaks one body contract in both implementations:
+
+| Situation | Answer |
+| :--- | :--- |
+| Valid `X-Hub-Signature-256` over the payload, endpoint registered | `200` + action dispatched |
+| Signed body sent with `Transfer-Encoding: chunked` (no `Content-Length`) | `200` — the framing is decoded and the HMAC covers the payload itself |
+| Missing, malformed or mismatched signature | `401` generic — "Missing or invalid signature" |
+| Malformed or truncated chunked framing | `401` generic — corrupted bytes never reach the rule engine |
+| Decoded body over 1 MB | `413` |
+| Unknown endpoint (valid signature) | `404` |
+| `GET` | `405` |
+| `PUT`, `DELETE`, `PATCH`, `HEAD`, `OPTIONS` | Python `501` (stdlib handler); Go `405` |
+
+One asymmetry is deliberate: Python also caps the chunked framing bytes
+(`MAX_BODY_BYTES + 65_536`), while Go caps only the decoded payload. A body whose framing
+exceeds the Python budget is `413` in Python and `200` in Go; the Python budget bounds a flood
+of empty chunks that would otherwise pin a worker thread.
+
+Two properties are deliberate. The signature is verified **before** rule matching, so an unauthenticated
+caller cannot probe which endpoints exist. And a sender that switches to chunked framing — GitHub does so
+above its payload threshold — is not punished for it: reading only `Content-Length` would sign an empty
+body and reject a perfectly valid request.
+
+
+---
+
 ## ⚙️ Configuration Schema (`rules.json`)
 
 All automation behaviors are configured via a single declarative JSON schema:
